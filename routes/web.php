@@ -5,14 +5,14 @@ use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
-Route::get('/', function () {
-    return Inertia::render('Welcome', [
-        'canLogin' => Route::has('login'),
-        'canRegister' => Route::has('register'),
-        'laravelVersion' => Application::VERSION,
-        'phpVersion' => PHP_VERSION,
-    ]);
-});
+// Route::get('/', function () {
+//     return Inertia::render('Welcome', [
+//         'canLogin' => Route::has('login'),
+//         'canRegister' => Route::has('register'),
+//         'laravelVersion' => Application::VERSION,
+//         'phpVersion' => PHP_VERSION,
+//     ]);
+// });
 
 Route::get('/dashboard', function () {
     return Inertia::render('Dashboard');
@@ -23,5 +23,12 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
+
+Route::get('/', fn() => Inertia::render(component: 'Home'))->name('home');
+Route::get('/about-us', fn() => Inertia::render('AboutUs'))->name('about-us');
+Route::get('/contact', fn() => Inertia::render('Contact'))->name('contact');
+Route::get('/what-we-do', fn() => Inertia::render('WhatWeDo'))->name('what-we-do');
+Route::get('/career', fn() => Inertia::render('Career'))->name('career');
+Route::get('/test', fn() => Inertia::render('Test'))->name('test');
 
 require __DIR__.'/auth.php';

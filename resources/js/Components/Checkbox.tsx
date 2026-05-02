@@ -8,10 +8,13 @@ export default function Checkbox({
         <input
             {...props}
             type="checkbox"
-            className={
-                'rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500 ' +
-                className
-            }
+            className={`
+                rounded border border-black dark:border-white
+                text-brand dark:text-brand
+                bg-transparent
+                focus:ring-offset-0 focus:ring-brand dark:focus:border-brand focus:border-brand focus:outline-none
+                tr__0 ${className}
+                `}
         />
     );
 }
