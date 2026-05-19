@@ -2,29 +2,100 @@ import Checkbox from "@/Components/Checkbox";
 import ExpandingDropdown from "@/Components/ExpandedDropdown";
 import TextInput from "@/Components/TextInput";
 import Label from "@/Components/Label";
-import { Head, Link } from "@inertiajs/react";
+import { Head, Link, router, useForm, usePage } from "@inertiajs/react";
 import Grid from "@/Components/Grid";
-import { useState } from "react";
-import InputError from "@/Components/InputError";
+import React, { useState } from "react";
 
-export default function ContactUs() {
+export default function Contact({ msg_types, referral_sources }: any) {
     const [loaded, setLoaded] = useState(false);
 
-    const type_of_message = [
-        { label: "Type of message", value: 0 },
-        { label: "Make an enquiry", value: "enq" },
-        { label: "I have a question", value: "qst" },
-    ]
+    const [clientErrors, setClientErrors] = useState<any>({});
 
-    const hear_about_us = [
-        { label: "How did you hear about us?", value: 0 },
-        { label: "LinkedIn", value: "ln" },
-        { label: "Personal Contact", value: "sm" },
-        { label: "Social Media", value: "sm" },
-        { label: "ChatGPT", value: "chat-gpt" },
-        { label: "Google", value: "google" },
-        { label: "Other", value: "other" },
-    ];
+    const validate = () => {
+        const newErrors: any = {};
+
+        if (!data.name.trim()) {
+            newErrors.name = "Name is required";
+        }
+
+        if (!data.email.trim()) {
+            newErrors.email = "Email is required";
+        }
+        else if (
+            !/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(data.email)
+        ) {
+            newErrors.email = "Invalid email address";
+        }
+
+        if (!data.company.trim()) {
+            newErrors.company = "Company is required";
+        }
+
+        if (!data.country.trim()) {
+            newErrors.country = "Country is required";
+        }
+
+        if (!data.msg_body.trim()) {
+            newErrors.msg_body = "Message is required";
+        }
+
+        if (!data.checked) {
+            newErrors.checked =
+                "You must accept terms and conditions";
+        }
+
+        setClientErrors(newErrors);
+
+        return Object.keys(newErrors).length === 0;
+    };
+
+    const {
+        data,
+        setData,
+        post,
+        processing,
+        errors,
+        reset,
+    } = useForm({
+        name: "",
+        email: "",
+        company: "",
+        country: "",
+        msg_body: "",
+        msg_type_id: 1,
+        referral_source_id: 1,
+        checked: false,
+    });
+
+    const sendReport = (e: React.FormEvent) => {
+        e.preventDefault();
+
+        if (!validate) return;
+
+        post("/contact/send", {
+            onSuccess: () => {
+                reset();
+            },
+        });
+    };
+
+    const changeHandler = (
+        e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    ) => {
+        const { name, value, type } = e.target;
+
+        setData(
+            name as keyof typeof data,
+            type === "checkbox"
+                ? (e.target as HTMLInputElement).checked
+                : value
+        );
+
+        setClientErrors((prev: any) => ({
+            ...prev,
+            [name]: "",
+        }));
+    };
 
     return (
         <>
@@ -63,28 +134,138 @@ export default function ContactUs() {
                             </p>
                         </div>
                         <div>
-                            <form>
+                            <form onSubmit={sendReport}>
                                 <Grid className="lg:gap-5" gap="4">
                                     <Grid className="lg:grid-cols-2 lg:gap-5" gap="4">
-                                        <TextInput isFocused={false} placeholder="Name*" />
-                                        <TextInput isFocused={false} placeholder="Email*" />
-                                        <TextInput isFocused={false} placeholder="Company*" />
-                                        <TextInput isFocused={false} placeholder="Country*" />
+                                        <Grid className="text-center">
+                                            <TextInput
+                                                name="name"
+                                                isFocused={false}
+                                                placeholder="Name*"
+                                                onChange={changeHandler}
+                                                value={data.name}
+                                                className={`w-full ${(clientErrors.name || errors.name) && "border-brand dark:border-brand border-2"}`}
+                                            />
+                                            {
+                                                (clientErrors.name || errors.name) && (
+                                                    <span className="text-brand">
+                                                        {clientErrors.name || errors.name}
+                                                    </span>
+                                                )
+                                            }
+                                        </Grid>
+                                        <Grid className="text-center">
+                                            <TextInput
+                                                name="email"
+                                                isFocused={false}
+                                                placeholder="Email*"
+                                                onChange={changeHandler}
+                                                value={data.email}
+                                                className={`w-full ${(clientErrors.email || errors.email) && "border-brand dark:border-brand border-2"}`}
+                                            />
+                                            {
+                                                (clientErrors.email || errors.email) && (
+                                                    <span className="text-brand">
+                                                        {clientErrors.email || errors.email}
+                                                    </span>
+                                                )
+                                            }
+                                        </Grid>
+                                        <Grid className="text-center">
+                                            <TextInput
+                                                name="company"
+                                                isFocused={false}
+                                                placeholder="Company*"
+                                                onChange={changeHandler}
+                                                value={data.company}
+                                                className={`w-full ${(clientErrors.company || errors.company) && "border-brand dark:border-brand border-2"}`}
+                                            />
+                                            {
+                                                (clientErrors.company || errors.company) && (
+                                                    <span className="text-brand">
+                                                        {clientErrors.company || errors.company}
+                                                    </span>
+                                                )
+                                            }
+                                        </Grid>
+                                        <Grid className="text-center">
+                                            <TextInput
+                                                name="country"
+                                                isFocused={false}
+                                                placeholder="Country*"
+                                                onChange={changeHandler}
+                                                value={data.country}
+                                                className={`w-full ${(clientErrors.country || errors.country) && "border-brand dark:border-brand border-2"}`}
+                                            />
+                                            {
+                                                (clientErrors.country || errors.country) && (
+                                                    <span className="text-brand">
+                                                        {clientErrors.country || errors.country}
+                                                    </span>
+                                                )
+                                            }
+                                        </Grid>
                                     </Grid>
                                     <div>
-                                        <ExpandingDropdown options={type_of_message} />
+                                        <ExpandingDropdown
+                                            title="Type a message"
+                                            options={msg_types}
+                                            renderOption={(msg_type: any) => msg_type.type}
+                                            value={
+                                                msg_types.find(
+                                                    (t: any) => t.id === data.msg_type_id
+                                                ) || null
+                                            }
+                                            onSelect={(type: any) =>
+                                                setData((prev) => ({
+                                                    ...prev,
+                                                    msg_type_id: type.id
+                                                }))
+                                            }
+                                        />
                                     </div>
                                     <div>
-                                        <textarea
-                                            className="bg-transparent dark:placeholder-white placeholder-black dark:border-white border-black w-full rounded-3xl p-6
-                                                focus:outline-none focus:ring-brand focus:border-brand dark:focus:border-brand tr__0"
-                                            placeholder="Question/Note/Message" rows={4} />
+                                        <Grid>
+                                            <textarea
+                                                name="msg_body"
+                                                className={`bg-transparent dark:placeholder-white placeholder-black dark:border-white border-black w-full rounded-3xl p-6
+                                                focus:outline-none focus:ring-brand focus:border-brand dark:focus:border-brand tr__0
+                                                ${(clientErrors.msg_body || errors.msg_body) && "border-brand dark:border-brand border-2"}
+                                                `}
+                                                placeholder="Question/Note/Message"
+                                                rows={4}
+                                                onChange={changeHandler}
+                                                value={data.msg_body}
+                                            />
+                                            {
+                                                (clientErrors.msg_body || errors.msg_body) && (
+                                                    <span className="text-brand">
+                                                        {clientErrors.msg_body || errors.msg_body}
+                                                    </span>
+                                                )
+                                            }
+                                        </Grid>
                                     </div>
                                     <div>
-                                        <ExpandingDropdown options={hear_about_us} />
+                                        <ExpandingDropdown
+                                            title="How did you hear about us?"
+                                            options={referral_sources}
+                                            renderOption={(referral_sources) => referral_sources.title}
+                                            value={
+                                                referral_sources.find(
+                                                    (r: any) => r.id === data.referral_source_id
+                                                ) || null
+                                            }
+                                            onSelect={(source: any) =>
+                                                setData((prev) => ({
+                                                    ...prev,
+                                                    referral_source_id: source.id,
+                                                }))
+                                            }
+                                        />
                                     </div>
                                     <div className="flex">
-                                        <Checkbox id="checkbox" />
+                                        <Checkbox id="checkbox" name="checked" onChange={changeHandler} checked={data.checked} />
                                         <label htmlFor="checkbox" className="ms-2">
                                             I have read and agreed to the
                                             <Link href={'/'} className="link__sm ms-1">privacy policy</Link>,
@@ -102,7 +283,13 @@ export default function ContactUs() {
                                             </div>
                                         </div>
                                         <div className="text-end">
-                                            <button className="btn-secondary btn-lg w-full">Submit</button>
+                                            <button type="submit" className="btn-secondary btn-lg w-full" disabled={processing}>
+                                                {
+                                                    processing ?
+                                                        "Submitting .." :
+                                                        "Submit"
+                                                }
+                                            </button>
                                         </div>
                                     </Grid>
                                 </Grid>
@@ -110,7 +297,7 @@ export default function ContactUs() {
                         </div>
                     </Grid>
                 </Grid>
-            </Grid>
+            </Grid >
         </>
     );
 }

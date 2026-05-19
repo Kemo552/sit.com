@@ -1,0 +1,82 @@
+{
+    "team": {
+        "name": "string",
+        "position": {
+            "@relation": "n-to-1",
+            "1": "Co-founder",
+            "2": "CEO",
+            "3": "Front-end engineers",
+            "4": "DevOps engineers",
+            "5": "Mobile engineers",
+            "6": "iOS engineers",
+            "7": "Hybrid mobile engineers",
+            "8": "Android engineers",
+            "9": "Data engineers",
+            "10": "Data scientists",
+            "11": "Data analysts",
+            "12": "Embedded software engineers",
+            "13": "IT Project Managers",
+            "14": "Quality assurance engineers",
+            "15": "Business analysts",
+            "16": "Product owners",
+            "17": "Software architects",
+            "18": "Back-end engineers"
+        },
+        "about": "string",
+        "link_type": "string",
+        "link": "string"
+    },
+
+    "jobs": {
+        "title": "string",
+        "type": {
+            "@relation": "1-to-1",
+            "1": "tech",
+            "2": "non-tech",
+            "3": "internship"
+        },
+        "area": {
+            "@relation": "1-to-1",
+            "1": "Software architect",
+            "2": "Back-end engineer",
+            "3": "Front-end engineer",
+            "4": "DevOps engineer",
+            "5": "Mobile engineer",
+            "6": "iOS engineers",
+            "7": "Hybrid mobile engineer",
+            "8": "Android engineer",
+            "9": "Data engineer",
+            "10": "Data scientist",
+            "11": "Data analyst",
+            "12": "Embedded software engineer",
+            "13": "IT Project Manager",
+            "14": "Quality assurance engineer",
+            "15": "Business analyst",
+            "16": "Product owner"
+        },
+        "location": "string",
+        "brief": "text"
+    },
+
+    "report": {
+        "name": "string",
+        "email": "email",
+        "company": "string",
+        "country": "string",
+        "msg_type":  {
+            "@relation": "1-to-1",
+            "1": "Make an inquiry",
+            "2": "Ask a question"
+        },
+        "msg_body": "text",
+        "referral":  {
+            "@relation": "1-to-1",
+            "1": "linkedIn",
+            "2": "personal contact",
+            "3": "social media",
+            "4": "chatGPT",
+            "5": "google",
+            "6": "other"
+        }
+    }
+}

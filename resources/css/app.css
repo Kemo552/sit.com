@@ -54,7 +54,7 @@
     }
 
     * {
-        @apply transition-colors duration-500 ease-in;
+        @apply transition-colors duration-500 ease-in selection:bg-olive selection:dark:bg-purple selection:text-white selection:dark:text-black;
     }
 
     body {
@@ -110,6 +110,10 @@
 
     .glass-b-s {
         @apply border-s;
+    }
+
+    .glass-b-e {
+        @apply border-e;
     }
 
     .glass-b-t {
@@ -206,7 +210,7 @@
 
     /* Logo */
     .logo {
-        @apply text-white text-xl md:text-2xl lg:text-3xl font-bold;
+        @apply text-xl md:text-2xl lg:text-3xl font-bold;
     }
 
     /* Navbar */
@@ -230,10 +234,11 @@
     /* Scroll bars */
     .custom-scroll::-webkit-scrollbar {
         width: 3px;
+        @apply bg-gray-300;
     }
 
     .custom-scroll::-webkit-scrollbar-thumb {
-        background-color: #9ca3af;
+        @apply bg-brand;
         border-radius: 4px;
     }
 

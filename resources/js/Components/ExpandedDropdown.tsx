@@ -1,27 +1,65 @@
 import React, { useState } from "react";
-type Option = { label: string; value: string; }
-type DropdownProps = { options: Option[]; className?: string; }
-export default function ExpandingDropdown({ options, className = '' }: DropdownProps) {
+
+type DropdownProps<T extends { id: number }> = {
+    options: T[];
+    value?: T | null;
+    renderOption: (option: T) => React.ReactNode;
+    className?: string;
+    title: string;
+    onSelect: (option: T) => void;
+};
+
+export default function ExpandingDropdown<T extends { id: number }>({
+    options,
+    value = null,
+    renderOption,
+    className = '',
+    title,
+    onSelect
+}: DropdownProps<T>) {
+
     const [open, setOpen] = useState(false);
-    const [selected, setSelected] = useState(options[0]);
+
     return (
         <div className={`w-full border border-black dark:border-white rounded-3xl px-2 py-1 ${className}`}>
-            <div className={`overflow-hidden tr tr__500 ease-in flex flex-col ${open ? "max-h-48" : "max-h-10"}`}>
+            <div className={`overflow-hidden flex flex-col transition-all duration-300 ${open ? "max-h-48" : "max-h-10"}`}>
+
                 {/* Button */}
-                <button type="button" onClick={() => setOpen(!open)} className="w-full flex items-center justify-between px-4 py-2 text-left text-lg md:text-xl focus:outline-none" >
-                    <span>{selected.label}</span>
-                    <span className={`tr__tr tr__500 font-bold ${open ? "rotate-180" : "rotate-0"}`}>◡</span>
+                <button
+                    type="button"
+                    onClick={() => setOpen(!open)}
+                    className="w-full flex items-center justify-between px-4 py-2 text-left text-lg md:text-xl capitalize"
+                >
+                    <span>
+                        {value ? renderOption(value) : title}
+                    </span>
+
+                    <span className={`transition-transform duration-300 ${open ? "rotate-180" : "rotate-0"}`}>
+                        ◡
+                    </span>
                 </button>
+
                 {/* Options */}
-                <div className="overflow-hidden overflow-y-auto custom-scroll me-5 focus:outline-none">
-                    <ul className="flex-1 text-left">
-                        {
-                            options.slice(1).map((option) => (<li key={option.value} onClick={() => { setSelected(option); setOpen(false); }} className="px-4 py-2 hover:text-brand cursor-pointer text-lg" >
-                                {option.label}
-                            </li>))}
+                <div className="overflow-y-auto custom-scroll me-5">
+                    <ul className="text-left">
+                        {options.map((option) => (
+                            <li
+                                key={option.id}
+                                onClick={() => {
+                                    setOpen(false);
+                                    onSelect(option);
+                                }}
+                                className={`px-4 py-2 cursor-pointer text-lg capitalize hover:text-brand
+                                    ${value?.id === option.id ? "text-brand font-semibold" : ""}
+                                `}
+                            >
+                                {renderOption(option)}
+                            </li>
+                        ))}
                     </ul>
                 </div>
+
             </div>
-        </div >
+        </div>
     );
 }

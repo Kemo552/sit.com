@@ -1,0 +1,235 @@
+{
+  "_ApplicationLogo-aMiPu4Nw.js": {
+    "file": "assets/ApplicationLogo-aMiPu4Nw.js",
+    "name": "ApplicationLogo",
+    "imports": [
+      "resources/js/app.tsx"
+    ]
+  },
+  "_AuthenticatedLayout-BqIQHTxh.js": {
+    "file": "assets/AuthenticatedLayout-BqIQHTxh.js",
+    "name": "AuthenticatedLayout",
+    "imports": [
+      "resources/js/app.tsx",
+      "_ApplicationLogo-aMiPu4Nw.js",
+      "_transition-C6ERkzO5.js"
+    ]
+  },
+  "_GuestLayout-Cq4dCoIS.js": {
+    "file": "assets/GuestLayout-Cq4dCoIS.js",
+    "name": "GuestLayout",
+    "imports": [
+      "resources/js/app.tsx",
+      "_ApplicationLogo-aMiPu4Nw.js"
+    ]
+  },
+  "_InputLabel-PXzL63vn.js": {
+    "file": "assets/InputLabel-PXzL63vn.js",
+    "name": "InputLabel",
+    "imports": [
+      "resources/js/app.tsx"
+    ]
+  },
+  "_PrimaryButton-oKHXvmxz.js": {
+    "file": "assets/PrimaryButton-oKHXvmxz.js",
+    "name": "PrimaryButton",
+    "imports": [
+      "resources/js/app.tsx"
+    ]
+  },
+  "_TextInput-OqpVUwT0.js": {
+    "file": "assets/TextInput-OqpVUwT0.js",
+    "name": "TextInput",
+    "imports": [
+      "resources/js/app.tsx"
+    ]
+  },
+  "_transition-C6ERkzO5.js": {
+    "file": "assets/transition-C6ERkzO5.js",
+    "name": "transition",
+    "imports": [
+      "resources/js/app.tsx"
+    ]
+  },
+  "resources/js/Pages/Auth/ConfirmPassword.tsx": {
+    "file": "assets/ConfirmPassword-D_RFS-9y.js",
+    "name": "ConfirmPassword",
+    "src": "resources/js/Pages/Auth/ConfirmPassword.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_TextInput-OqpVUwT0.js",
+      "_InputLabel-PXzL63vn.js",
+      "_PrimaryButton-oKHXvmxz.js",
+      "_GuestLayout-Cq4dCoIS.js",
+      "_ApplicationLogo-aMiPu4Nw.js"
+    ]
+  },
+  "resources/js/Pages/Auth/ForgotPassword.tsx": {
+    "file": "assets/ForgotPassword-CVzHXZOw.js",
+    "name": "ForgotPassword",
+    "src": "resources/js/Pages/Auth/ForgotPassword.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_TextInput-OqpVUwT0.js",
+      "_PrimaryButton-oKHXvmxz.js",
+      "_GuestLayout-Cq4dCoIS.js",
+      "_ApplicationLogo-aMiPu4Nw.js"
+    ]
+  },
+  "resources/js/Pages/Auth/Login.tsx": {
+    "file": "assets/Login-DJ6D01UY.js",
+    "name": "Login",
+    "src": "resources/js/Pages/Auth/Login.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_TextInput-OqpVUwT0.js",
+      "_InputLabel-PXzL63vn.js",
+      "_PrimaryButton-oKHXvmxz.js",
+      "_GuestLayout-Cq4dCoIS.js",
+      "_ApplicationLogo-aMiPu4Nw.js"
+    ]
+  },
+  "resources/js/Pages/Auth/Register.tsx": {
+    "file": "assets/Register-u8VVovjP.js",
+    "name": "Register",
+    "src": "resources/js/Pages/Auth/Register.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_TextInput-OqpVUwT0.js",
+      "_InputLabel-PXzL63vn.js",
+      "_PrimaryButton-oKHXvmxz.js",
+      "_GuestLayout-Cq4dCoIS.js",
+      "_ApplicationLogo-aMiPu4Nw.js"
+    ]
+  },
+  "resources/js/Pages/Auth/ResetPassword.tsx": {
+    "file": "assets/ResetPassword-BFg4TN33.js",
+    "name": "ResetPassword",
+    "src": "resources/js/Pages/Auth/ResetPassword.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_TextInput-OqpVUwT0.js",
+      "_InputLabel-PXzL63vn.js",
+      "_PrimaryButton-oKHXvmxz.js",
+      "_GuestLayout-Cq4dCoIS.js",
+      "_ApplicationLogo-aMiPu4Nw.js"
+    ]
+  },
+  "resources/js/Pages/Auth/VerifyEmail.tsx": {
+    "file": "assets/VerifyEmail-L5M05VX5.js",
+    "name": "VerifyEmail",
+    "src": "resources/js/Pages/Auth/VerifyEmail.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_PrimaryButton-oKHXvmxz.js",
+      "_GuestLayout-Cq4dCoIS.js",
+      "_ApplicationLogo-aMiPu4Nw.js"
+    ]
+  },
+  "resources/js/Pages/Dashboard.tsx": {
+    "file": "assets/Dashboard-43ycxKDz.js",
+    "name": "Dashboard",
+    "src": "resources/js/Pages/Dashboard.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_AuthenticatedLayout-BqIQHTxh.js",
+      "_ApplicationLogo-aMiPu4Nw.js",
+      "_transition-C6ERkzO5.js"
+    ]
+  },
+  "resources/js/Pages/Profile/Edit.tsx": {
+    "file": "assets/Edit-D0uhs23f.js",
+    "name": "Edit",
+    "src": "resources/js/Pages/Profile/Edit.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_AuthenticatedLayout-BqIQHTxh.js",
+      "resources/js/Pages/Profile/Partials/DeleteUserForm.tsx",
+      "resources/js/Pages/Profile/Partials/UpdatePasswordForm.tsx",
+      "resources/js/Pages/Profile/Partials/UpdateProfileInformationForm.tsx",
+      "_ApplicationLogo-aMiPu4Nw.js",
+      "_transition-C6ERkzO5.js",
+      "_TextInput-OqpVUwT0.js",
+      "_InputLabel-PXzL63vn.js",
+      "_PrimaryButton-oKHXvmxz.js"
+    ]
+  },
+  "resources/js/Pages/Profile/Partials/DeleteUserForm.tsx": {
+    "file": "assets/DeleteUserForm-C9iC9H0p.js",
+    "name": "DeleteUserForm",
+    "src": "resources/js/Pages/Profile/Partials/DeleteUserForm.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_TextInput-OqpVUwT0.js",
+      "_InputLabel-PXzL63vn.js",
+      "_transition-C6ERkzO5.js"
+    ]
+  },
+  "resources/js/Pages/Profile/Partials/UpdatePasswordForm.tsx": {
+    "file": "assets/UpdatePasswordForm-Dh0FUTfh.js",
+    "name": "UpdatePasswordForm",
+    "src": "resources/js/Pages/Profile/Partials/UpdatePasswordForm.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_TextInput-OqpVUwT0.js",
+      "_InputLabel-PXzL63vn.js",
+      "_PrimaryButton-oKHXvmxz.js",
+      "_transition-C6ERkzO5.js"
+    ]
+  },
+  "resources/js/Pages/Profile/Partials/UpdateProfileInformationForm.tsx": {
+    "file": "assets/UpdateProfileInformationForm-DAf35qNg.js",
+    "name": "UpdateProfileInformationForm",
+    "src": "resources/js/Pages/Profile/Partials/UpdateProfileInformationForm.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx",
+      "_TextInput-OqpVUwT0.js",
+      "_InputLabel-PXzL63vn.js",
+      "_PrimaryButton-oKHXvmxz.js",
+      "_transition-C6ERkzO5.js"
+    ]
+  },
+  "resources/js/Pages/Welcome.tsx": {
+    "file": "assets/Welcome-CGhtZLWJ.js",
+    "name": "Welcome",
+    "src": "resources/js/Pages/Welcome.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.tsx"
+    ]
+  },
+  "resources/js/app.tsx": {
+    "file": "assets/app-BnFXXaLj.js",
+    "name": "app",
+    "src": "resources/js/app.tsx",
+    "isEntry": true,
+    "dynamicImports": [
+      "resources/js/Pages/Auth/ConfirmPassword.tsx",
+      "resources/js/Pages/Auth/ForgotPassword.tsx",
+      "resources/js/Pages/Auth/Login.tsx",
+      "resources/js/Pages/Auth/Register.tsx",
+      "resources/js/Pages/Auth/ResetPassword.tsx",
+      "resources/js/Pages/Auth/VerifyEmail.tsx",
+      "resources/js/Pages/Dashboard.tsx",
+      "resources/js/Pages/Profile/Edit.tsx",
+      "resources/js/Pages/Profile/Partials/DeleteUserForm.tsx",
+      "resources/js/Pages/Profile/Partials/UpdatePasswordForm.tsx",
+      "resources/js/Pages/Profile/Partials/UpdateProfileInformationForm.tsx",
+      "resources/js/Pages/Welcome.tsx"
+    ],
+    "css": [
+      "assets/app-Bz7quV-E.css"
+    ]
+  }
+}

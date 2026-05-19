@@ -1,6 +1,9 @@
 import { Link } from "@inertiajs/react";
 import { useState } from "react";
 import ExpandedNavItems from "./ExpandedNavItems";
+import Logo from "./Logo";
+import Grid from "./Grid";
+import ThemeToggler from "./ThemeToggler";
 
 type SidebarLink = {
     title: string;
@@ -17,38 +20,35 @@ type SidebarProps = {
 export default function Sidebar({ links, open = false, setOpen }: SidebarProps) {
     const [expanded, setExpanded] = useState<string | null>(null);
     return (
-        <div className={`md:hidden fixed inset-0 z-40 ${open ? "pointer-events-auto" : "pointer-events-none"}`}>
+        <div className={`lg:hidden fixed inset-0 z-50 ${open ? "pointer-events-auto" : "pointer-events-none"}`}>
 
             {/* SIDEBAR */}
-            <div className={`absolute right-0 top-0 h-full bg-black w-full glass glass-b-s shadow-xl px-4 py-6 flex flex-col gap-10 ease-bezier transform transition-transform duration-500 ${open ? "translate-x-0" : "translate-x-full"
+            <div className={`absolute right-0 top-0 h-full bg-black w-full md:w-3/5 glass glass-b-s shadow-xl px-4 py-6 flex flex-col gap-10 ease-bezier transform transition-transform duration-500 ${open ? "translate-x-0" : "translate-x-full"
                 }`}
             >
                 {/* Header */}
-                <div className="flex flex-row justify-between border-b border-white/10 pb-5">
-                    <Link href={"/"}>
-                        <div className="flex flex-row items-center">
-                            <span className="logo me-3">S.I.T</span>
-                            <span className="border-s-2 border-brand ps-3 md:py-2 text-sm text-white/80">
-                                Syrian Information Technology
-                            </span>
-                        </div>
-                    </Link>
+                <Grid className="grid-flow-col place-content-between items-center border-b border-white/10 pb-5">
+                    <Logo />
 
-                    <button className="self-end btn-close text-xl" onClick={() => setOpen(false)}>
+                    <div className="w-fit">
+                        <ThemeToggler />
+                    </div>
+
+                    <button className="ml-auto btn-close text-xl" onClick={() => setOpen(false)}>
                         ✕
                     </button>
-                </div>
+                </Grid>
 
                 {/* Links listing */}
                 <ExpandedNavItems links={links} expanded={expanded} setExpanded={setExpanded} />
 
                 {/* Footer */}
-                <div className="border-white/10 px-6 py-4 flex flex-col text-sm text-white/60 mt-auto border-t">
-                    <span>© {new Date().getFullYear()} <span className="text-brand font-bold">SIT</span></span>
-                    <div className="flex justify-around mt-2 md:mt-0">
-                        <Link href="#" className="link__white link-no-focus">Privacy</Link>
-                        <Link href="#" className="link__white link-no-focus">Terms</Link>
-                    </div>
+                <div className=" px-6 py-0 flex flex-col text-sm text-white/60 mt-auto text-center md:text-end">
+                    <span className="border-b border-white/10 mb-2">© {new Date().getFullYear()} <span className="text-brand font-bold">SIT</span></span>
+                    <Grid className="grid-flow-col md:mt-0 md:justify-start" gap="0">
+                        <Link href="#" className="link__white link-no-focus">Privacy policy</Link>
+                        <Link href="#" className="link__white link-no-focus">Terms of use</Link>
+                    </Grid>
                 </div>
             </div>
         </div >

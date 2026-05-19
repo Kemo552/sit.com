@@ -5,6 +5,7 @@ type CardFlipProps = {
     src?: string;
     name: string;
     position: string;
+    team?: string;
     href?: string;
     children: React.ReactNode;
     type?: string;
@@ -16,6 +17,7 @@ export default function CardFlip({
     src,
     name,
     position,
+    team,
     href,
     children,
     type = "linkedin",
@@ -46,7 +48,7 @@ export default function CardFlip({
                         location ? (
                             <Grid className="w-fit grid-flow-row text-white text-left" gap="1">
                                 <Grid className="grid-flow-col w-fit">
-                                    <span>{type}</span>
+                                    <span className="capitalize">{type}</span>
                                     <span className="md:hidden dark:text-lime">#{position}</span>
                                     <span className="md:hidden dark:text-purple">@{location}</span>
                                 </Grid>
@@ -60,8 +62,9 @@ export default function CardFlip({
                                 </Grid>
                             </Grid>
                         ) : (
-                            <Grid className="grid-flow-row">
-                                <h3 className="text-white mb-5">{name}</h3>
+                            <Grid className="grid-flow-row" gap="3">
+                                <span className="text-white">{team}</span>
+                                <h3 className="text-white mb-3">{name}</h3>
                                 <span className="text-white border rounded-full px-2 py-1 text-sm w-fit">{position}</span>
                             </Grid>
                         )
@@ -74,13 +77,14 @@ export default function CardFlip({
                 {
                     location ? (
                         <Grid className="w-fit grid-flow-row dark:text-black text-black">
-                            <span>{type} / {position}</span>
+                            <span className="capitalize">{type} / {position}</span>
                             <h1 className="dark:text-black text-black">{name}</h1>
                             <span>{location}</span>
                         </Grid>
                     ) : (
-                        <Grid className="grid-flow-row">
-                            <h1 className="dark:text-black text-black mb-5">{name}</h1>
+                        <Grid className="grid-flow-row" gap="3">
+                            <span className="dark:text-black">{team}</span>
+                            <h1 className="dark:text-black text-black mb-3">{name}</h1>
                             <span className="dark:text-black text-black border border-black rounded-full px-2 py-1 text-sm w-fit">{position}</span>
                         </Grid>
                     )

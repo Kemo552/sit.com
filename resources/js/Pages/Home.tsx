@@ -1,10 +1,10 @@
 import Hero from "@/Components/Hero";
 import Layout from "@/Layouts/Layout";
 import { Head, Link } from "@inertiajs/react";
-import ContactUs from "./Contact";
 import Section from "@/Components/Section";
+import Contact from "./Contact";
 
-export default function Home() {
+export default function Home({ msg_types, referral_sources }: any) {
     return (
         <Layout>
             <Head title="Home" />
@@ -18,7 +18,7 @@ export default function Home() {
                     </Hero.Content>
                     <Hero.Links>
                         <div className="flex flex-col items-center md:flex-row gap-3">
-                            <Link href="/#contact" className="btn-primary btn-md md:btn-lg">Get in touch</Link>
+                            <Link href="/contact/#contact" className="btn-primary btn-md md:btn-lg">Get in touch</Link>
                             <Link href="" className="btn-secondary__w btn-md md:btn-lg">Our work</Link>
                         </div>
                     </Hero.Links>
@@ -27,7 +27,7 @@ export default function Home() {
 
             <Section>
                 <div id="contact" />
-                <ContactUs />
+                <Contact msg_types={msg_types} referral_sources={referral_sources} />
             </Section>
         </Layout>
     );

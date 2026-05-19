@@ -4,7 +4,7 @@ import Grid from "./Grid";
 type CardProps = {
     className?: string;
     title: string;
-    header: string;
+    header?: string;
     content: React.ReactNode;
     link: string;
     icon?: string;

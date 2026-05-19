@@ -7,7 +7,7 @@ import Layout from "@/Layouts/Layout";
 import { Head, Link } from "@inertiajs/react";
 import { useState } from "react";
 
-export default function AboutUs() {
+export default function AboutUs({ staff }: any) {
     const items = [
         {
             id: 1,
@@ -63,36 +63,6 @@ export default function AboutUs() {
             </Grid>,
             link: "",
             icon: "assets/svg/together.svg",
-        },
-    ];
-
-    const team_items = [
-        {
-            id: 1,
-            name: "Bassam Mouhammad",
-            position: "Co-founder & CEO",
-            href: "www.linkedin.com",
-            src: "/images/myth-book.webp",
-            type: "linkedin",
-            content: "Strategic. Creative. Practical. An entrepreneur who strongly believes in the power of partnering with smart people and benefiting from collective knowledge. Meet Bassam – SIT’s co-founder and CEO.",
-        },
-        {
-            id: 1,
-            name: "Bassam Mouhammad",
-            position: "Co-founder & CEO",
-            href: "www.gmail.com",
-            src: "/images/myth-book.webp",
-            type: "linkedin",
-            content: "Strategic. Creative. Practical. An entrepreneur who strongly believes in the power of partnering with smart people and benefiting from collective knowledge. Meet Bassam – SIT’s co-founder and CEO.",
-        },
-        {
-            id: 1,
-            name: "Bassam Mouhammad",
-            position: "Co-founder & CEO",
-            href: "www.facebook.com",
-            src: "/images/myth-book.webp",
-            type: "linkedin",
-            content: "Strategic. Creative. Practical. An entrepreneur who strongly believes in the power of partnering with smart people and benefiting from collective knowledge. Meet Bassam – SIT’s co-founder and CEO.",
         },
     ];
 
@@ -277,15 +247,16 @@ export default function AboutUs() {
 
                     <Grid className="grid-cols-1 lg:grid-cols-3">
                         {
-                            team_items.map((item) => (
+                            staff.map((member: any) => (
                                 <CardFlip
-                                    name={item.name}
-                                    position={item.position}
-                                    href={item.href}
-                                    src={item.src}
-                                    type={item.type}
+                                    name={member.first_name + " " + member.last_name}
+                                    position={member.position.title}
+                                    team={member.team.name}
+                                    href={member.link}
+                                    src={member.src}
+                                    type={member.link_type}
                                 >
-                                    {item.content}
+                                    {member.about}
                                 </CardFlip>
                             ))
                         }
